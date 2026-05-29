@@ -1,0 +1,1891 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotel JR — Portal Corporativo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── TOKENS ───────────────────────────────────────────────── */
+    :root {
+      --white:    #FFFFFF;
+      --off-white:#F7F7F7;
+      --gray-50:  #F0F0F0;
+      --gray-100: #E4E4E4;
+      --gray-200: #C8C8C8;
+      --gray-300: #A0A0A0;
+      --gray-400: #707070;
+      --gray-500: #4A4A4A;
+      --gray-600: #2E2E2E;
+      --gray-900: #111111;
+      --accent:   #8C8C8C;
+      --gold:     #B8A99A;
+      --shadow-sm: 0 2px 8px rgba(0,0,0,.06);
+      --shadow-md: 0 6px 24px rgba(0,0,0,.10);
+      --shadow-lg: 0 16px 48px rgba(0,0,0,.14);
+      --radius:   12px;
+      --radius-lg:20px;
+      --transition: .3s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* ─── RESET ────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--off-white);
+      color: var(--gray-600);
+      min-height: 100dvh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── UTILITY ──────────────────────────────────────────────── */
+    .hidden { display: none !important; }
+
+    /* ══════════════════════════════════════════════════════════════
+       LOGIN SCREEN
+    ══════════════════════════════════════════════════════════════ */
+    #login-screen {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(184,169,154,.18) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(160,160,160,.12) 0%, transparent 55%),
+        var(--white);
+      padding: 1rem;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--white);
+      border: 1px solid var(--gray-100);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 2.5rem 2rem;
+      animation: fadeUp .6s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .login-logo {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .login-logo .monogram {
+      width: 72px; height: 72px;
+      background: var(--gray-900);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--white);
+      letter-spacing: 2px;
+      margin-bottom: .9rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,.18);
+    }
+    .login-logo h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--gray-900);
+      letter-spacing: 1px;
+    }
+    .login-logo p {
+      font-size: .78rem;
+      color: var(--gray-300);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-top: .3rem;
+    }
+
+    .login-divider {
+      height: 1px; background: var(--gray-100); margin: 1.8rem 0;
+    }
+
+    .form-group { margin-bottom: 1.2rem; }
+    .form-group label {
+      display: block;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      margin-bottom: .5rem;
+    }
+    .form-group input {
+      width: 100%;
+      padding: .8rem 1rem;
+      border: 1.5px solid var(--gray-100);
+      border-radius: var(--radius);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .95rem;
+      color: var(--gray-600);
+      background: var(--off-white);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+    }
+    .form-group input:focus {
+      border-color: var(--gray-400);
+      box-shadow: 0 0 0 3px rgba(110,110,110,.10);
+      background: var(--white);
+    }
+
+    #login-error {
+      background: #fff0f0;
+      border: 1px solid #f5c0c0;
+      color: #b04040;
+      border-radius: 8px;
+      padding: .65rem 1rem;
+      font-size: .84rem;
+      margin-bottom: 1.2rem;
+      display: none;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: .9rem;
+      background: var(--gray-900);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .9rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+    .btn-primary:hover {
+      background: var(--gray-500);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-1px);
+    }
+    .btn-primary:active { transform: translateY(0); }
+
+    .login-footer {
+      text-align: center;
+      margin-top: 1.5rem;
+      font-size: .75rem;
+      color: var(--gray-300);
+      letter-spacing: .5px;
+    }
+
+    /* ─── LOGIN MODE TOGGLE ────────────────────────────────────── */
+    .login-toggle {
+      display: flex;
+      background: var(--gray-50);
+      border: 1px solid var(--gray-100);
+      border-radius: 10px;
+      padding: 4px;
+      margin-bottom: 1.8rem;
+      gap: 4px;
+    }
+    .toggle-btn {
+      flex: 1;
+      padding: .55rem .5rem;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      color: var(--gray-300);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .toggle-btn.active {
+      background: var(--white);
+      color: var(--gray-900);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ─── GUEST BOOKING PANEL ──────────────────────────────────── */
+    #guest-panel { display: none; }
+    #guest-panel.visible { display: block; animation: fadeUp .4s ease both; }
+    #admin-panel { display: block; }
+    #admin-panel.hidden-panel { display: none; }
+
+    .rooms-select-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .5rem;
+      max-height: 200px;
+      overflow-y: auto;
+      margin-bottom: .3rem;
+      padding-right: 2px;
+    }
+    .rooms-select-grid::-webkit-scrollbar { width: 4px; }
+    .rooms-select-grid::-webkit-scrollbar-track { background: var(--gray-50); border-radius: 4px; }
+    .rooms-select-grid::-webkit-scrollbar-thumb { background: var(--gray-200); border-radius: 4px; }
+
+    .room-option {
+      border: 1.5px solid var(--gray-100);
+      border-radius: 10px;
+      padding: .6rem .7rem;
+      cursor: pointer;
+      transition: all var(--transition);
+      background: var(--off-white);
+      text-align: left;
+    }
+    .room-option:hover { border-color: var(--gray-300); background: var(--white); }
+    .room-option.selected {
+      border-color: var(--gray-900);
+      background: var(--gray-900);
+      color: var(--white);
+    }
+    .room-option .ro-num {
+      font-family: 'Playfair Display', serif;
+      font-size: .95rem;
+      display: block;
+    }
+    .room-option .ro-type {
+      font-size: .63rem;
+      color: var(--gray-300);
+      display: block;
+      margin-top: 1px;
+    }
+    .room-option.selected .ro-type { color: var(--gray-200); }
+    .room-option .ro-price {
+      font-size: .68rem;
+      font-weight: 600;
+      display: block;
+      margin-top: 3px;
+      color: var(--gray-500);
+    }
+    .room-option.selected .ro-price { color: var(--gold); }
+
+    #guest-success {
+      background: #f0fff4;
+      border: 1px solid #b2dfdb;
+      color: #2e7d32;
+      border-radius: 10px;
+      padding: 1rem;
+      font-size: .85rem;
+      margin-bottom: 1rem;
+      display: none;
+      text-align: center;
+      line-height: 1.6;
+    }
+    #guest-booking-error {
+      background: #fff0f0;
+      border: 1px solid #f5c0c0;
+      color: #b04040;
+      border-radius: 8px;
+      padding: .65rem 1rem;
+      font-size: .84rem;
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    /* ══════════════════════════════════════════════════════════════
+       MAIN APP
+    ══════════════════════════════════════════════════════════════ */
+    #app { display: none; min-height: 100dvh; flex-direction: column; }
+    #app.visible { display: flex; animation: fadeUp .5s ease both; }
+
+    /* ── TOP NAV ───────────────────────────────────────────────── */
+    .topnav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--gray-100);
+      padding: 0 1.2rem;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-brand {
+      display: flex; align-items: center; gap: .7rem;
+    }
+    .nav-mono {
+      width: 38px; height: 38px;
+      background: var(--gray-900);
+      border-radius: 50%;
+      display: grid; place-items: center;
+      font-family: 'Playfair Display', serif;
+      font-size: .95rem;
+      color: var(--white);
+      letter-spacing: 1px;
+      flex-shrink: 0;
+    }
+    .nav-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--gray-900);
+      letter-spacing: .5px;
+    }
+    .nav-subtitle {
+      font-size: .65rem;
+      color: var(--gray-300);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      display: block;
+      line-height: 1;
+    }
+
+    .nav-actions { display: flex; align-items: center; gap: .6rem; }
+    .nav-badge {
+      background: var(--gray-900);
+      color: var(--white);
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: .3rem .7rem;
+      border-radius: 20px;
+    }
+    .btn-logout {
+      background: none;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 8px;
+      padding: .4rem .8rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--gray-400);
+      cursor: pointer;
+      transition: all var(--transition);
+      letter-spacing: .5px;
+    }
+    .btn-logout:hover {
+      border-color: var(--gray-900);
+      color: var(--gray-900);
+    }
+
+    /* ── BOTTOM NAV (mobile) ───────────────────────────────────── */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+      background: var(--white);
+      border-top: 1px solid var(--gray-100);
+      display: flex;
+      box-shadow: 0 -4px 20px rgba(0,0,0,.07);
+    }
+    .bnav-item {
+      flex: 1;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: .25rem;
+      padding: .6rem .3rem;
+      cursor: pointer;
+      transition: background var(--transition);
+      border: none; background: none;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .bnav-item:hover { background: var(--gray-50); }
+    .bnav-item.active .bnav-icon { color: var(--gray-900); }
+    .bnav-item.active .bnav-label { color: var(--gray-900); font-weight: 600; }
+    .bnav-icon { font-size: 1.25rem; color: var(--gray-300); transition: color var(--transition); }
+    .bnav-label { font-size: .62rem; letter-spacing: .5px; color: var(--gray-300); text-transform: uppercase; transition: color var(--transition); }
+
+    /* ── SIDEBAR (desktop) ─────────────────────────────────────── */
+    .layout {
+      flex: 1;
+      display: flex;
+      padding-bottom: 64px; /* bottom nav space */
+    }
+
+    .sidebar {
+      display: none;
+    }
+
+    /* ── MAIN CONTENT ──────────────────────────────────────────── */
+    .main { flex: 1; overflow-y: auto; }
+
+    /* ── SECTIONS ──────────────────────────────────────────────── */
+    .section { display: none; padding: 1.4rem 1rem 2rem; }
+    .section.active { display: block; animation: fadeUp .35s ease both; }
+
+    .section-header {
+      margin-bottom: 1.5rem;
+    }
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--gray-900);
+    }
+    .section-header p {
+      font-size: .82rem;
+      color: var(--gray-300);
+      margin-top: .3rem;
+      letter-spacing: .3px;
+    }
+
+    /* ─ DASHBOARD ──────────────────────────────────────────────── */
+    .hero-banner {
+      background: var(--gray-900);
+      border-radius: var(--radius-lg);
+      padding: 1.8rem 1.5rem;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-banner::before {
+      content: '';
+      position: absolute; top: -40px; right: -40px;
+      width: 180px; height: 180px;
+      background: radial-gradient(circle, rgba(255,255,255,.06) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero-banner::after {
+      content: '';
+      position: absolute; bottom: -60px; left: 30%;
+      width: 240px; height: 240px;
+      background: radial-gradient(circle, rgba(184,169,154,.12) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero-date {
+      font-size: .72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: .5;
+      margin-bottom: .4rem;
+    }
+    .hero-banner h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      margin-bottom: .3rem;
+    }
+    .hero-banner p { font-size: .82rem; opacity: .6; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .85rem;
+      margin-bottom: 1.5rem;
+    }
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--gray-100);
+      border-radius: var(--radius);
+      padding: 1.1rem 1rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .stat-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .stat-label {
+      font-size: .68rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gray-300);
+      margin-bottom: .5rem;
+    }
+    .stat-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--gray-900);
+      line-height: 1;
+    }
+    .stat-sub {
+      font-size: .72rem;
+      color: var(--gray-300);
+      margin-top: .4rem;
+    }
+    .stat-up { color: #4caf50; font-weight: 600; }
+    .stat-down { color: #e57373; font-weight: 600; }
+
+    .quick-title {
+      font-size: .72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gray-300);
+      margin-bottom: .85rem;
+    }
+
+    .activity-list { display: flex; flex-direction: column; gap: .65rem; }
+    .activity-item {
+      background: var(--white);
+      border: 1px solid var(--gray-100);
+      border-radius: var(--radius);
+      padding: .9rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: .9rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .act-icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      display: grid; place-items: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .act-icon.green  { background: #e8f5e9; }
+    .act-icon.amber  { background: #fff8e1; }
+    .act-icon.blue   { background: #e3f2fd; }
+    .act-icon.rose   { background: #fce4ec; }
+    .act-body { flex: 1; min-width: 0; }
+    .act-title { font-size: .88rem; font-weight: 500; color: var(--gray-600); }
+    .act-time  { font-size: .72rem; color: var(--gray-300); }
+    .act-badge {
+      font-size: .65rem; font-weight: 600; letter-spacing: .5px;
+      padding: .25rem .6rem; border-radius: 20px;
+    }
+    .badge-green { background: #e8f5e9; color: #388e3c; }
+    .badge-amber { background: #fff8e1; color: #f9a825; }
+    .badge-gray  { background: var(--gray-50); color: var(--gray-400); }
+
+    /* ─ HABITACIONES ───────────────────────────────────────────── */
+    .rooms-controls {
+      display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: 1.2rem;
+    }
+    .filter-btn {
+      padding: .45rem .9rem;
+      border-radius: 20px;
+      border: 1.5px solid var(--gray-200);
+      background: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .76rem;
+      font-weight: 600;
+      color: var(--gray-400);
+      cursor: pointer;
+      transition: all var(--transition);
+      letter-spacing: .5px;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--gray-900);
+      border-color: var(--gray-900);
+      color: var(--white);
+    }
+
+    .rooms-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .85rem;
+    }
+    .room-card {
+      background: var(--white);
+      border: 1px solid var(--gray-100);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .room-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .room-img {
+      height: 90px;
+      background: var(--gray-50);
+      display: grid; place-items: center;
+      font-size: 2rem;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .room-body { padding: .8rem; }
+    .room-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: var(--gray-900);
+    }
+    .room-type { font-size: .7rem; color: var(--gray-300); margin: .15rem 0 .6rem; }
+    .room-status {
+      display: inline-block;
+      font-size: .63rem; font-weight: 600; letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: .2rem .55rem;
+      border-radius: 20px;
+    }
+    .status-available { background: #e8f5e9; color: #2e7d32; }
+    .status-occupied  { background: #fce4ec; color: #c62828; }
+    .status-cleaning  { background: #fff8e1; color: #f57f17; }
+    .status-reserved  { background: #e3f2fd; color: #1565c0; }
+    .room-price {
+      float: right;
+      font-family: 'Playfair Display', serif;
+      font-size: .95rem;
+      color: var(--gray-500);
+    }
+
+    /* ─ RESERVAS ───────────────────────────────────────────────── */
+    .search-bar {
+      display: flex; gap: .6rem; margin-bottom: 1.2rem;
+    }
+    .search-bar input {
+      flex: 1;
+      padding: .7rem 1rem;
+      border: 1.5px solid var(--gray-100);
+      border-radius: var(--radius);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .88rem;
+      color: var(--gray-600);
+      background: var(--white);
+      outline: none;
+      transition: border-color var(--transition);
+    }
+    .search-bar input:focus { border-color: var(--gray-400); }
+    .btn-sm {
+      padding: .7rem 1.1rem;
+      background: var(--gray-900);
+      color: var(--white);
+      border: none; border-radius: var(--radius);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .8rem; font-weight: 600;
+      cursor: pointer; transition: background var(--transition);
+      white-space: nowrap;
+    }
+    .btn-sm:hover { background: var(--gray-500); }
+
+    .reservations-list { display: flex; flex-direction: column; gap: .85rem; }
+    .res-card {
+      background: var(--white);
+      border: 1px solid var(--gray-100);
+      border-radius: var(--radius);
+      padding: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .res-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: .7rem;
+    }
+    .res-guest { font-weight: 600; font-size: .95rem; color: var(--gray-900); }
+    .res-id    { font-size: .72rem; color: var(--gray-300); }
+    .res-grid  {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: .4rem .8rem;
+    }
+    .res-field { }
+    .res-field span:first-child {
+      display: block;
+      font-size: .65rem; letter-spacing: 1px; text-transform: uppercase;
+      color: var(--gray-300); margin-bottom: .15rem;
+    }
+    .res-field span:last-child {
+      font-size: .84rem; color: var(--gray-600);
+    }
+
+    /* ─ SERVICIOS ──────────────────────────────────────────────── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .85rem;
+    }
+    .service-card {
+      background: var(--white);
+      border: 1px solid var(--gray-100);
+      border-radius: var(--radius);
+      padding: 1.2rem 1rem;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+    .service-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--gray-300);
+    }
+    .service-icon { font-size: 2rem; margin-bottom: .6rem; display: block; }
+    .service-name {
+      font-weight: 600; font-size: .88rem; color: var(--gray-600); margin-bottom: .25rem;
+    }
+    .service-desc { font-size: .72rem; color: var(--gray-300); }
+
+    /* ─ CONFIGURACIÓN ──────────────────────────────────────────── */
+    .config-section { margin-bottom: 1.5rem; }
+    .config-section-title {
+      font-size: .68rem; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gray-300); margin-bottom: .7rem; padding-bottom: .5rem;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .config-list { display: flex; flex-direction: column; gap: .5rem; }
+    .config-item {
+      background: var(--white);
+      border: 1px solid var(--gray-100);
+      border-radius: var(--radius);
+      padding: .9rem 1rem;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+    .config-item:hover { background: var(--gray-50); }
+    .config-item-left { display: flex; align-items: center; gap: .8rem; }
+    .config-item-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--gray-50); display: grid; place-items: center;
+      font-size: 1rem;
+    }
+    .config-item-label { font-size: .88rem; font-weight: 500; color: var(--gray-600); }
+    .config-item-sub   { font-size: .72rem; color: var(--gray-300); }
+    .config-arrow { color: var(--gray-300); font-size: .8rem; }
+
+    /* ── MODAL ─────────────────────────────────────────────────── */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,.45);
+      display: none; place-items: center;
+      padding: 1rem;
+      backdrop-filter: blur(4px);
+    }
+    .modal-overlay.open { display: grid; }
+    .modal-box {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 1.8rem 1.5rem;
+      width: 100%; max-width: 380px;
+      box-shadow: var(--shadow-lg);
+      animation: fadeUp .3s ease both;
+    }
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; color: var(--gray-900);
+      margin-bottom: 1.2rem;
+    }
+    .modal-actions { display: flex; gap: .7rem; margin-top: 1.4rem; }
+    .btn-secondary {
+      flex: 1; padding: .8rem;
+      border: 1.5px solid var(--gray-200);
+      background: var(--white);
+      border-radius: var(--radius);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .85rem; font-weight: 600; color: var(--gray-400);
+      cursor: pointer; transition: all var(--transition);
+    }
+    .btn-secondary:hover { border-color: var(--gray-500); color: var(--gray-600); }
+
+    /* ─── NOTIFICATION BELL ───────────────────────────────────── */
+    .notif-btn {
+      position: relative;
+      background: none;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 8px;
+      width: 36px; height: 36px;
+      display: grid; place-items: center;
+      cursor: pointer;
+      font-size: 1.05rem;
+      transition: all var(--transition);
+      flex-shrink: 0;
+    }
+    .notif-btn:hover { border-color: var(--gray-900); }
+    .notif-count {
+      position: absolute;
+      top: -5px; right: -5px;
+      background: #e53935;
+      color: #fff;
+      font-size: .6rem;
+      font-weight: 700;
+      min-width: 16px; height: 16px;
+      border-radius: 8px;
+      display: none;
+      align-items: center; justify-content: center;
+      padding: 0 3px;
+      border: 1.5px solid var(--white);
+    }
+    .notif-count.visible { display: flex; }
+
+    /* ─── NOTIFICATION DRAWER ─────────────────────────────────── */
+    .notif-drawer {
+      position: fixed;
+      top: 60px; right: 0;
+      width: min(360px, 100vw);
+      background: var(--white);
+      border-left: 1px solid var(--gray-100);
+      border-bottom: 1px solid var(--gray-100);
+      border-radius: 0 0 0 var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      z-index: 150;
+      display: none;
+      flex-direction: column;
+      max-height: calc(100dvh - 70px);
+      overflow-y: auto;
+      animation: slideIn .25s ease both;
+    }
+    .notif-drawer.open { display: flex; }
+    @keyframes slideIn {
+      from { opacity:0; transform: translateY(-10px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+    .notif-drawer-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 1.1rem .7rem;
+      border-bottom: 1px solid var(--gray-100);
+      position: sticky; top: 0; background: var(--white);
+    }
+    .notif-drawer-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; color: var(--gray-900);
+    }
+    .notif-clear {
+      font-size: .72rem; color: var(--gray-300);
+      background: none; border: none; cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: color var(--transition);
+    }
+    .notif-clear:hover { color: var(--gray-600); }
+    .notif-empty {
+      padding: 2rem; text-align: center;
+      font-size: .84rem; color: var(--gray-300);
+    }
+    .notif-item {
+      display: flex; gap: .8rem; align-items: flex-start;
+      padding: .85rem 1.1rem;
+      border-bottom: 1px solid var(--gray-50);
+      transition: background var(--transition);
+      cursor: pointer;
+    }
+    .notif-item:hover { background: var(--gray-50); }
+    .notif-item.unread { background: #f0f7ff; }
+    .notif-item.unread:hover { background: #e3f0ff; }
+    .notif-icon-wrap {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: #e3f2fd; display: grid; place-items: center;
+      font-size: .95rem; flex-shrink: 0;
+    }
+    .notif-body { flex:1; min-width:0; }
+    .notif-msg  { font-size: .83rem; color: var(--gray-600); line-height: 1.4; }
+    .notif-msg strong { color: var(--gray-900); }
+    .notif-time { font-size: .7rem; color: var(--gray-300); margin-top: .2rem; }
+
+    /* ─── RESERVATION MANAGEMENT ACTIONS ─────────────────────── */
+    .res-actions {
+      display: flex; gap: .4rem; margin-top: .7rem; flex-wrap: wrap;
+    }
+    .btn-action {
+      padding: .35rem .75rem;
+      border-radius: 8px;
+      border: 1.5px solid var(--gray-100);
+      background: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .72rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      color: var(--gray-500);
+    }
+    .btn-action:hover { border-color: var(--gray-400); color: var(--gray-900); }
+    .btn-action.confirm { border-color: #b2dfdb; color: #00796b; }
+    .btn-action.confirm:hover { background: #e0f2f1; }
+    .btn-action.checkin { border-color: #c8e6c9; color: #2e7d32; }
+    .btn-action.checkin:hover { background: #e8f5e9; }
+    .btn-action.checkout { border-color: #ffe0b2; color: #e65100; }
+    .btn-action.checkout:hover { background: #fff3e0; }
+    .btn-action.cancel { border-color: #ffcdd2; color: #c62828; }
+    .btn-action.cancel:hover { background: #ffebee; }
+    .res-source-badge {
+      display: inline-flex; align-items: center; gap: 3px;
+      font-size: .6rem; font-weight: 600; letter-spacing: .5px;
+      text-transform: uppercase;
+      padding: .15rem .5rem;
+      border-radius: 20px;
+      margin-left: .4rem;
+      vertical-align: middle;
+    }
+    .source-web { background: #e3f2fd; color: #1565c0; }
+    .source-admin { background: var(--gray-50); color: var(--gray-400); }
+    .res-phone { font-size: .75rem; color: var(--gray-400); margin-top: .15rem; }
+
+    /* ─── ROOM MANAGEMENT ─────────────────────────────────────── */
+    .room-actions {
+      display: flex; gap: .35rem; margin-top: .6rem; flex-wrap: wrap;
+    }
+    .btn-room-status {
+      padding: .28rem .6rem;
+      border-radius: 6px;
+      border: 1.5px solid var(--gray-100);
+      background: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .63rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+      color: var(--gray-400);
+    }
+    .btn-room-status:hover { border-color: var(--gray-400); color: var(--gray-900); }
+    .btn-room-status.active-status { background: var(--gray-900); color: var(--white); border-color: var(--gray-900); }
+
+    /* ─── TOAST ALERT ─────────────────────────────────────────── */
+    .new-res-toast {
+      display: none;
+      position: fixed;
+      bottom: 80px; left: 50%; transform: translateX(-50%);
+      background: var(--gray-900);
+      color: var(--white);
+      padding: .7rem 1.2rem;
+      border-radius: 30px;
+      font-size: .82rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      z-index: 500;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .new-res-toast.show { display: block; animation: toastIn .35s ease both; }
+    @keyframes toastIn {
+      from { opacity:0; transform: translateX(-50%) translateY(20px); }
+      to   { opacity:1; transform: translateX(-50%) translateY(0); }
+    }
+
+    /* ══════════════════════════════════════════════════════════════
+       DESKTOP OVERRIDES  ≥768px
+    ══════════════════════════════════════════════════════════════ */
+    @media (min-width: 768px) {
+      .login-card { padding: 3rem 2.8rem; }
+
+      .layout { padding-bottom: 0; }
+
+      .sidebar {
+        display: flex; flex-direction: column;
+        width: 220px; flex-shrink: 0;
+        background: var(--white);
+        border-right: 1px solid var(--gray-100);
+        padding: 1.5rem 1rem;
+        gap: .3rem;
+        height: calc(100dvh - 60px);
+        position: sticky; top: 60px;
+        overflow-y: auto;
+      }
+
+      .sidebar-group-label {
+        font-size: .62rem; letter-spacing: 2px; text-transform: uppercase;
+        color: var(--gray-200); padding: .6rem .7rem .2rem;
+      }
+
+      .snav-item {
+        display: flex; align-items: center; gap: .7rem;
+        padding: .65rem .85rem;
+        border-radius: 10px;
+        cursor: pointer; transition: background var(--transition);
+        border: none; background: none;
+        font-family: 'DM Sans', sans-serif;
+        width: 100%;
+      }
+      .snav-item:hover { background: var(--gray-50); }
+      .snav-item.active { background: var(--gray-900); }
+      .snav-item.active .snav-icon,
+      .snav-item.active .snav-label { color: var(--white); }
+      .snav-icon  { font-size: 1.1rem; color: var(--gray-300); transition: color var(--transition); }
+      .snav-label { font-size: .84rem; font-weight: 500; color: var(--gray-500); transition: color var(--transition); }
+
+      .bottom-nav { display: none; }
+
+      .section { padding: 2rem 2.5rem 3rem; }
+
+      .stats-grid { grid-template-columns: repeat(4, 1fr); }
+
+      .rooms-grid { grid-template-columns: repeat(3, 1fr); }
+
+      .services-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .rooms-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     LOGIN SCREEN
+═══════════════════════════════════════════ -->
+<div id="login-screen">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="monogram">JR</div>
+      <h1>Hotel JR</h1>
+      <p id="login-subtitle">Portal de Reservas</p>
+    </div>
+    <div class="login-divider"></div>
+
+    <!-- Toggle tabs -->
+    <div class="login-toggle">
+      <button class="toggle-btn active" id="tab-guest" onclick="switchLoginTab('guest')">🛎 Reservar</button>
+      <button class="toggle-btn" id="tab-admin" onclick="switchLoginTab('admin')">🔐 Admin</button>
+    </div>
+
+    <!-- ── GUEST BOOKING PANEL ── -->
+    <div id="guest-panel" class="visible">
+      <div id="guest-success"></div>
+      <div id="guest-booking-error">⚠ Por favor complete todos los campos.</div>
+      <div class="form-group">
+        <label for="guest-name">Nombre completo</label>
+        <input type="text" id="guest-name" placeholder="Ej: María García" autocomplete="name" />
+      </div>
+      <div class="form-group">
+        <label for="guest-phone">Número de teléfono</label>
+        <input type="tel" id="guest-phone" placeholder="Ej: +57 300 123 4567" autocomplete="tel" />
+      </div>
+      <div class="form-group">
+        <label>Selecciona una habitación disponible</label>
+        <div class="rooms-select-grid" id="guest-rooms-grid">
+          <!-- rendered by JS -->
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.7rem">
+        <div class="form-group" style="margin-bottom:0">
+          <label for="guest-checkin">Check-in</label>
+          <input type="date" id="guest-checkin" />
+        </div>
+        <div class="form-group" style="margin-bottom:0">
+          <label for="guest-checkout">Check-out</label>
+          <input type="date" id="guest-checkout" />
+        </div>
+      </div>
+      <div style="margin-top:1.2rem">
+        <button class="btn-primary" onclick="submitGuestBooking()">Confirmar Reserva</button>
+      </div>
+    </div>
+
+    <!-- ── ADMIN LOGIN PANEL ── -->
+    <div id="admin-panel" class="hidden-panel">
+      <div id="login-error">⚠ Credenciales incorrectas. Intente de nuevo.</div>
+      <div class="form-group">
+        <label for="username">Usuario</label>
+        <input type="text" id="username" placeholder="Ingrese su usuario" autocomplete="username" />
+      </div>
+      <div class="form-group">
+        <label for="password">Contraseña</label>
+        <input type="password" id="password" placeholder="••••••••" autocomplete="current-password" />
+      </div>
+      <button class="btn-primary" onclick="login()">Iniciar Sesión</button>
+    </div>
+
+    <p class="login-footer">© 2025 Hotel JR — Todos los derechos reservados</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     MAIN APP
+═══════════════════════════════════════════ -->
+<div id="app">
+
+  <!-- TOP NAV -->
+  <nav class="topnav">
+    <div class="nav-brand">
+      <div class="nav-mono">JR</div>
+      <div>
+        <span class="nav-title">Hotel JR</span>
+        <span class="nav-subtitle">Management</span>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <button class="notif-btn" onclick="toggleNotifDrawer()" title="Notificaciones">
+        🔔
+        <span class="notif-count" id="notif-count"></span>
+      </button>
+      <span class="nav-badge">Admin</span>
+      <button class="btn-logout" onclick="logout()">Salir</button>
+    </div>
+  </nav>
+
+  <div class="layout">
+
+    <!-- SIDEBAR (desktop) -->
+    <aside class="sidebar">
+      <div class="sidebar-group-label">Principal</div>
+      <button class="snav-item active" onclick="showSection('dashboard', this)">
+        <span class="snav-icon">📊</span><span class="snav-label">Dashboard</span>
+      </button>
+      <button class="snav-item" onclick="showSection('habitaciones', this)">
+        <span class="snav-icon">🛏</span><span class="snav-label">Habitaciones</span>
+      </button>
+      <button class="snav-item" onclick="showSection('reservas', this)">
+        <span class="snav-icon">📋</span><span class="snav-label">Reservas</span>
+      </button>
+      <div class="sidebar-group-label" style="margin-top:.6rem">Servicios</div>
+      <button class="snav-item" onclick="showSection('servicios', this)">
+        <span class="snav-icon">🍽</span><span class="snav-label">Servicios</span>
+      </button>
+      <button class="snav-item" onclick="showSection('configuracion', this)">
+        <span class="snav-icon">⚙️</span><span class="snav-label">Configuración</span>
+      </button>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- ─ DASHBOARD ─────────────────────────────── -->
+      <section id="dashboard" class="section active">
+        <div class="section-header">
+          <h2>Bienvenido, Administrador</h2>
+          <p id="current-date"></p>
+        </div>
+
+        <div class="hero-banner">
+          <p class="hero-date">Resumen del día</p>
+          <h3>Ocupación al 78%</h3>
+          <p>47 de 60 habitaciones ocupadas esta noche</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <p class="stat-label">Huéspedes</p>
+            <p class="stat-value">94</p>
+            <p class="stat-sub"><span class="stat-up">↑ 8%</span> vs ayer</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Disponibles</p>
+            <p class="stat-value">13</p>
+            <p class="stat-sub">de 60 hab.</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Check-in hoy</p>
+            <p class="stat-value">12</p>
+            <p class="stat-sub"><span class="stat-up">↑ 3</span> pendientes</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Ingresos</p>
+            <p class="stat-value" style="font-size:1.5rem">$4.2M</p>
+            <p class="stat-sub"><span class="stat-up">↑ 12%</span> este mes</p>
+          </div>
+        </div>
+
+        <p class="quick-title">Actividad reciente</p>
+        <div class="activity-list">
+          <div class="activity-item">
+            <div class="act-icon green">✅</div>
+            <div class="act-body">
+              <p class="act-title">Check-in — Carlos Mendoza</p>
+              <p class="act-time">Hab. 302 · Suite Ejecutiva · Hace 15 min</p>
+            </div>
+            <span class="act-badge badge-green">OK</span>
+          </div>
+          <div class="activity-item">
+            <div class="act-icon amber">🛎</div>
+            <div class="act-body">
+              <p class="act-title">Servicio solicitado — Hab. 215</p>
+              <p class="act-time">Room service · Hace 32 min</p>
+            </div>
+            <span class="act-badge badge-amber">Pendiente</span>
+          </div>
+          <div class="activity-item">
+            <div class="act-icon blue">📋</div>
+            <div class="act-body">
+              <p class="act-title">Nueva reserva — Ana Sofía Ruiz</p>
+              <p class="act-time">15–17 Jun · Hab. 108 · Hace 1h</p>
+            </div>
+            <span class="act-badge badge-gray">Reservada</span>
+          </div>
+          <div class="activity-item">
+            <div class="act-icon rose">🚪</div>
+            <div class="act-body">
+              <p class="act-title">Check-out — Familia Torres</p>
+              <p class="act-time">Hab. 410 · Suite Familiar · Hace 2h</p>
+            </div>
+            <span class="act-badge badge-gray">Completado</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─ HABITACIONES ────────────────────────── -->
+      <section id="habitaciones" class="section">
+        <div class="section-header">
+          <h2>Habitaciones</h2>
+          <p>Gestión y estado de todas las habitaciones</p>
+        </div>
+        <div class="rooms-controls">
+          <button class="filter-btn active" onclick="filterRooms('all', this)">Todas</button>
+          <button class="filter-btn" onclick="filterRooms('available', this)">Disponibles</button>
+          <button class="filter-btn" onclick="filterRooms('occupied', this)">Ocupadas</button>
+          <button class="filter-btn" onclick="filterRooms('cleaning', this)">Limpieza</button>
+          <button class="filter-btn" onclick="filterRooms('reserved', this)">Reservadas</button>
+        </div>
+        <div class="rooms-grid" id="rooms-grid"></div>
+      </section>
+
+      <!-- ─ RESERVAS ────────────────────────────── -->
+      <section id="reservas" class="section">
+        <div class="section-header">
+          <h2>Reservas</h2>
+          <p>Listado completo de reservas activas</p>
+        </div>
+        <div class="search-bar">
+          <input type="text" id="res-search" placeholder="Buscar por huésped o N° reserva…" oninput="filterReservations()" />
+          <button class="btn-sm" onclick="openNewRes()">+ Nueva</button>
+        </div>
+        <div class="reservations-list" id="res-list"></div>
+      </section>
+
+      <!-- ─ SERVICIOS ───────────────────────────── -->
+      <section id="servicios" class="section">
+        <div class="section-header">
+          <h2>Servicios</h2>
+          <p>Solicita y gestiona servicios del hotel</p>
+        </div>
+        <div class="services-grid">
+          <div class="service-card" onclick="alert('Módulo Room Service activado')">
+            <span class="service-icon">🍽</span>
+            <p class="service-name">Room Service</p>
+            <p class="service-desc">Pedidos a habitación</p>
+          </div>
+          <div class="service-card" onclick="alert('Módulo Lavandería activado')">
+            <span class="service-icon">👔</span>
+            <p class="service-name">Lavandería</p>
+            <p class="service-desc">Recolección y entrega</p>
+          </div>
+          <div class="service-card" onclick="alert('Módulo Spa activado')">
+            <span class="service-icon">💆</span>
+            <p class="service-name">Spa & Wellness</p>
+            <p class="service-desc">Reserva de sesiones</p>
+          </div>
+          <div class="service-card" onclick="alert('Módulo Transporte activado')">
+            <span class="service-icon">🚗</span>
+            <p class="service-name">Transporte</p>
+            <p class="service-desc">Traslados y valet</p>
+          </div>
+          <div class="service-card" onclick="alert('Módulo Eventos activado')">
+            <span class="service-icon">🎉</span>
+            <p class="service-name">Eventos</p>
+            <p class="service-desc">Salas y organización</p>
+          </div>
+          <div class="service-card" onclick="alert('Módulo Gimnasio activado')">
+            <span class="service-icon">🏋️</span>
+            <p class="service-name">Gimnasio</p>
+            <p class="service-desc">Acceso y clases</p>
+          </div>
+          <div class="service-card" onclick="alert('Módulo Piscina activado')">
+            <span class="service-icon">🏊</span>
+            <p class="service-name">Piscina</p>
+            <p class="service-desc">Horarios y cabañas</p>
+          </div>
+          <div class="service-card" onclick="alert('Módulo Concierge activado')">
+            <span class="service-icon">🗝</span>
+            <p class="service-name">Concierge</p>
+            <p class="service-desc">Asistencia 24/7</p>
+          </div>
+          <div class="service-card" onclick="alert('Módulo Restaurante activado')">
+            <span class="service-icon">🍷</span>
+            <p class="service-name">Restaurante</p>
+            <p class="service-desc">Reservas y menú</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─ CONFIGURACIÓN ───────────────────────── -->
+      <section id="configuracion" class="section">
+        <div class="section-header">
+          <h2>Configuración</h2>
+          <p>Ajustes del sistema y la cuenta</p>
+        </div>
+        <div class="config-section">
+          <p class="config-section-title">Perfil</p>
+          <div class="config-list">
+            <div class="config-item">
+              <div class="config-item-left">
+                <div class="config-item-icon">👤</div>
+                <div>
+                  <p class="config-item-label">Administrador</p>
+                  <p class="config-item-sub">admin@hoteljr.com</p>
+                </div>
+              </div>
+              <span class="config-arrow">›</span>
+            </div>
+            <div class="config-item" onclick="alert('Cambiar contraseña próximamente')">
+              <div class="config-item-left">
+                <div class="config-item-icon">🔑</div>
+                <div>
+                  <p class="config-item-label">Contraseña</p>
+                  <p class="config-item-sub">Actualizar credenciales</p>
+                </div>
+              </div>
+              <span class="config-arrow">›</span>
+            </div>
+          </div>
+        </div>
+        <div class="config-section">
+          <p class="config-section-title">Sistema</p>
+          <div class="config-list">
+            <div class="config-item" onclick="alert('Notificaciones configuradas')">
+              <div class="config-item-left">
+                <div class="config-item-icon">🔔</div>
+                <div>
+                  <p class="config-item-label">Notificaciones</p>
+                  <p class="config-item-sub">Alertas y avisos</p>
+                </div>
+              </div>
+              <span class="config-arrow">›</span>
+            </div>
+            <div class="config-item" onclick="alert('Módulo de reportes próximamente')">
+              <div class="config-item-left">
+                <div class="config-item-icon">📈</div>
+                <div>
+                  <p class="config-item-label">Reportes</p>
+                  <p class="config-item-sub">Exportar datos y estadísticas</p>
+                </div>
+              </div>
+              <span class="config-arrow">›</span>
+            </div>
+            <div class="config-item" onclick="alert('Módulo de usuarios próximamente')">
+              <div class="config-item-left">
+                <div class="config-item-icon">👥</div>
+                <div>
+                  <p class="config-item-label">Usuarios del sistema</p>
+                  <p class="config-item-sub">Roles y permisos</p>
+                </div>
+              </div>
+              <span class="config-arrow">›</span>
+            </div>
+            <div class="config-item" onclick="alert('Módulo de facturación próximamente')">
+              <div class="config-item-left">
+                <div class="config-item-icon">💳</div>
+                <div>
+                  <p class="config-item-label">Facturación</p>
+                  <p class="config-item-sub">Métodos de pago</p>
+                </div>
+              </div>
+              <span class="config-arrow">›</span>
+            </div>
+          </div>
+        </div>
+        <div class="config-section">
+          <div class="config-list">
+            <div class="config-item" onclick="logout()" style="border-color:#fce4ec">
+              <div class="config-item-left">
+                <div class="config-item-icon" style="background:#fce4ec">🚪</div>
+                <div>
+                  <p class="config-item-label" style="color:#c62828">Cerrar sesión</p>
+                  <p class="config-item-sub">Salir del portal</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div><!-- /.layout -->
+
+  <!-- BOTTOM NAV (mobile) -->
+  <nav class="bottom-nav">
+    <button class="bnav-item active" id="bn-dashboard" onclick="showSection('dashboard', null, 'dashboard')">
+      <span class="bnav-icon">📊</span><span class="bnav-label">Dashboard</span>
+    </button>
+    <button class="bnav-item" id="bn-habitaciones" onclick="showSection('habitaciones', null, 'habitaciones')">
+      <span class="bnav-icon">🛏</span><span class="bnav-label">Hab.</span>
+    </button>
+    <button class="bnav-item" id="bn-reservas" onclick="showSection('reservas', null, 'reservas')">
+      <span class="bnav-icon">📋</span><span class="bnav-label">Reservas</span>
+    </button>
+    <button class="bnav-item" id="bn-servicios" onclick="showSection('servicios', null, 'servicios')">
+      <span class="bnav-icon">🍽</span><span class="bnav-label">Servicios</span>
+    </button>
+    <button class="bnav-item" id="bn-configuracion" onclick="showSection('configuracion', null, 'configuracion')">
+      <span class="bnav-icon">⚙️</span><span class="bnav-label">Config</span>
+    </button>
+  </nav>
+
+<!-- NOTIFICATION DRAWER -->
+<div class="notif-drawer" id="notif-drawer">
+  <div class="notif-drawer-header">
+    <span class="notif-drawer-title">🔔 Notificaciones</span>
+    <button class="notif-clear" onclick="clearAllNotifs()">Marcar todo como leído</button>
+  </div>
+  <div id="notif-list">
+    <div class="notif-empty">Sin notificaciones nuevas</div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="new-res-toast" id="res-toast" onclick="goToReservas()"></div>
+
+</div><!-- /#app -->
+
+<!-- MODAL Nueva reserva -->
+<div class="modal-overlay" id="modal-res">
+  <div class="modal-box">
+    <p class="modal-title">Nueva Reserva</p>
+    <div class="form-group">
+      <label>Nombre del Huésped</label>
+      <input type="text" id="new-guest" placeholder="Ej: María García" />
+    </div>
+    <div class="form-group">
+      <label>Habitación</label>
+      <input type="text" id="new-room" placeholder="Ej: 201" />
+    </div>
+    <div class="form-group">
+      <label>Fecha de entrada</label>
+      <input type="date" id="new-checkin" />
+    </div>
+    <div class="form-group">
+      <label>Fecha de salida</label>
+      <input type="date" id="new-checkout" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn-secondary" onclick="closeModal()">Cancelar</button>
+      <button class="btn-primary" style="flex:1" onclick="saveReservation()">Guardar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ─── DATA ──────────────────────────────────────────────── */
+const ROOMS = [
+  { num:'101', type:'Estándar',       status:'available', price:'$220.000' },
+  { num:'102', type:'Estándar',       status:'occupied',  price:'$220.000' },
+  { num:'103', type:'Estándar',       status:'cleaning',  price:'$220.000' },
+  { num:'104', type:'Estándar',       status:'reserved',  price:'$220.000' },
+  { num:'201', type:'Superior',       status:'available', price:'$320.000' },
+  { num:'202', type:'Superior',       status:'occupied',  price:'$320.000' },
+  { num:'203', type:'Superior',       status:'occupied',  price:'$320.000' },
+  { num:'204', type:'Superior',       status:'cleaning',  price:'$320.000' },
+  { num:'301', type:'Suite Ejecutiva',status:'occupied',  price:'$580.000' },
+  { num:'302', type:'Suite Ejecutiva',status:'occupied',  price:'$580.000' },
+  { num:'303', type:'Suite Ejecutiva',status:'available', price:'$580.000' },
+  { num:'401', type:'Suite Familiar', status:'reserved',  price:'$720.000' },
+  { num:'402', type:'Suite Familiar', status:'available', price:'$720.000' },
+  { num:'403', type:'Penthouse',      status:'occupied',  price:'$1.200.000' },
+  { num:'404', type:'Penthouse',      status:'available', price:'$1.200.000' },
+];
+
+const STATUS_MAP = {
+  available: { label: 'Disponible', cls: 'status-available', icon: '🛏' },
+  occupied:  { label: 'Ocupada',    cls: 'status-occupied',  icon: '👤' },
+  cleaning:  { label: 'Limpieza',   cls: 'status-cleaning',  icon: '🧹' },
+  reserved:  { label: 'Reservada',  cls: 'status-reserved',  icon: '📌' },
+};
+
+let RESERVATIONS = [
+  { id:'RES-001', guest:'Carlos Mendoza',  phone:'',              room:'302', checkin:'2025-06-01', checkout:'2025-06-05', status:'Activa',    source:'admin' },
+  { id:'RES-002', guest:'Ana Sofía Ruiz',  phone:'',              room:'108', checkin:'2025-06-15', checkout:'2025-06-17', status:'Reservada', source:'admin' },
+  { id:'RES-003', guest:'Familia Torres',  phone:'',              room:'401', checkin:'2025-06-10', checkout:'2025-06-14', status:'Activa',    source:'admin' },
+  { id:'RES-004', guest:'Pedro Ramírez',   phone:'',              room:'201', checkin:'2025-06-03', checkout:'2025-06-06', status:'Activa',    source:'admin' },
+  { id:'RES-005', guest:'Lucía Fernández', phone:'',              room:'303', checkin:'2025-06-20', checkout:'2025-06-22', status:'Reservada', source:'admin' },
+];
+
+/* ─── AUTH ──────────────────────────────────────────────── */
+function login() {
+  const u = document.getElementById('username').value.trim();
+  const p = document.getElementById('password').value.trim();
+  const err = document.getElementById('login-error');
+  if (u === 'ADMIN' && p === '0317') {
+    err.style.display = 'none';
+    document.getElementById('login-screen').classList.add('hidden');
+    const app = document.getElementById('app');
+    app.classList.add('visible');
+    initApp();
+  } else {
+    err.style.display = 'block';
+    document.getElementById('password').value = '';
+  }
+}
+
+function logout() {
+  document.getElementById('app').classList.remove('visible');
+  document.getElementById('login-screen').classList.remove('hidden');
+  document.getElementById('username').value = '';
+  document.getElementById('password').value = '';
+}
+
+document.getElementById('password').addEventListener('keydown', e => {
+  if (e.key === 'Enter') login();
+});
+document.getElementById('username').addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('password').focus();
+});
+
+/* ─── NAVIGATION ────────────────────────────────────────── */
+function showSection(id, sidebarBtn, bnId) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+
+  // Sidebar active
+  document.querySelectorAll('.snav-item').forEach(b => b.classList.remove('active'));
+  if (sidebarBtn) sidebarBtn.classList.add('active');
+  else {
+    document.querySelectorAll('.snav-item').forEach(b => {
+      if (b.getAttribute('onclick') && b.getAttribute('onclick').includes(`'${id}'`))
+        b.classList.add('active');
+    });
+  }
+
+  // Bottom nav active
+  document.querySelectorAll('.bnav-item').forEach(b => b.classList.remove('active'));
+  const bnKey = bnId || id;
+  const bnBtn = document.getElementById('bn-' + bnKey);
+  if (bnBtn) bnBtn.classList.add('active');
+}
+
+/* ─── INIT ──────────────────────────────────────────────── */
+function initApp() {
+  // Date
+  const now = new Date();
+  document.getElementById('current-date').textContent =
+    now.toLocaleDateString('es-CO', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+
+  renderRooms('all');
+  renderReservations();
+}
+
+/* ─── ROOMS ─────────────────────────────────────────────── */
+function renderRooms(filter) {
+  const grid = document.getElementById('rooms-grid');
+  const list = filter === 'all' ? ROOMS : ROOMS.filter(r => r.status === filter);
+  const allStatuses = [
+    { key:'available', label:'Disponible' },
+    { key:'occupied',  label:'Ocupada'    },
+    { key:'cleaning',  label:'Limpieza'   },
+    { key:'reserved',  label:'Reservada'  },
+  ];
+  grid.innerHTML = list.map(r => {
+    const s = STATUS_MAP[r.status];
+    const statusBtns = allStatuses.map(st => `
+      <button class="btn-room-status ${r.status === st.key ? 'active-status' : ''}"
+        onclick="changeRoomStatus('${r.num}','${st.key}')">
+        ${st.label}
+      </button>`).join('');
+    return `<div class="room-card">
+      <div class="room-img">${s.icon}</div>
+      <div class="room-body">
+        <span class="room-price">${r.price}</span>
+        <p class="room-num">Hab. ${r.num}</p>
+        <p class="room-type">${r.type}</p>
+        <span class="room-status ${s.cls}">${s.label}</span>
+        <div class="room-actions">${statusBtns}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function changeRoomStatus(num, newStatus) {
+  const room = ROOMS.find(r => r.num === num);
+  if (!room) return;
+  room.status = newStatus;
+  // Sync the filter state
+  const activeBtn = document.querySelector('.filter-btn.active');
+  const currentFilter = activeBtn ? activeBtn.getAttribute('onclick').match(/'(\w+)'/)?.[1] || 'all' : 'all';
+  renderRooms(currentFilter);
+  renderGuestRooms();
+}
+
+function filterRooms(filter, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderRooms(filter);
+}
+
+/* ─── RESERVATIONS ──────────────────────────────────────── */
+function renderReservations(query) {
+  const list = document.getElementById('res-list');
+  let data = RESERVATIONS;
+  if (query) {
+    const q = query.toLowerCase();
+    data = data.filter(r =>
+      r.guest.toLowerCase().includes(q) ||
+      r.id.toLowerCase().includes(q) ||
+      (r.phone && r.phone.includes(q))
+    );
+  }
+  if (data.length === 0) {
+    list.innerHTML = '<p style="text-align:center;color:var(--gray-300);padding:2rem;font-size:.85rem">No se encontraron reservas.</p>';
+    return;
+  }
+  const statusBadge = s => {
+    if (s === 'Activa')     return '<span class="act-badge badge-green">Activa</span>';
+    if (s === 'Cancelada')  return '<span class="act-badge" style="background:#ffebee;color:#c62828">Cancelada</span>';
+    if (s === 'Check-out')  return '<span class="act-badge badge-amber">Check-out</span>';
+    return '<span class="act-badge badge-gray">Reservada</span>';
+  };
+  const sourceBadge = src => src === 'web'
+    ? '<span class="res-source-badge source-web">🌐 Web</span>'
+    : '<span class="res-source-badge source-admin">⚙ Admin</span>';
+
+  list.innerHTML = data.map(r => {
+    const isCancelled = r.status === 'Cancelada';
+    const actions = isCancelled ? '' : `
+      <div class="res-actions">
+        ${r.status === 'Reservada' ? `<button class="btn-action confirm" onclick="changeResStatus('${r.id}','Activa')">✔ Confirmar</button>` : ''}
+        ${r.status === 'Activa'    ? `<button class="btn-action checkin" onclick="changeResStatus('${r.id}','Check-in')">🛎 Check-in</button>` : ''}
+        ${r.status === 'Check-in'  ? `<button class="btn-action checkout" onclick="changeResStatus('${r.id}','Check-out')">🚪 Check-out</button>` : ''}
+        <button class="btn-action cancel" onclick="cancelReservation('${r.id}')">✕ Cancelar</button>
+      </div>`;
+    return `
+    <div class="res-card" id="rescard-${r.id}" style="${isCancelled ? 'opacity:.55' : ''}">
+      <div class="res-header">
+        <div>
+          <p class="res-guest">${r.guest}${sourceBadge(r.source)}</p>
+          <p class="res-id">${r.id}</p>
+          ${r.phone ? `<p class="res-phone">📞 ${r.phone}</p>` : ''}
+        </div>
+        ${statusBadge(r.status)}
+      </div>
+      <div class="res-grid">
+        <div class="res-field"><span>Habitación</span><span>${r.room}</span></div>
+        <div class="res-field"><span>Estado</span><span>${r.status}</span></div>
+        <div class="res-field"><span>Check-in</span><span>${r.checkin}</span></div>
+        <div class="res-field"><span>Check-out</span><span>${r.checkout}</span></div>
+      </div>
+      ${actions}
+    </div>`;
+  }).join('');
+}
+
+function changeResStatus(id, newStatus) {
+  const res = RESERVATIONS.find(r => r.id === id);
+  if (!res) return;
+  res.status = newStatus;
+  // Sync room status
+  if (newStatus === 'Check-in') {
+    const room = ROOMS.find(r => r.num === res.room);
+    if (room) room.status = 'occupied';
+  }
+  if (newStatus === 'Check-out') {
+    const room = ROOMS.find(r => r.num === res.room);
+    if (room) room.status = 'cleaning';
+  }
+  renderReservations(document.getElementById('res-search').value);
+  renderRooms('all');
+  document.querySelectorAll('.filter-btn').forEach((b,i) => { if(i===0) b.classList.add('active'); else b.classList.remove('active'); });
+}
+
+function cancelReservation(id) {
+  const res = RESERVATIONS.find(r => r.id === id);
+  if (!res) return;
+  if (!confirm(`¿Cancelar la reserva ${id} de ${res.guest}?`)) return;
+  res.status = 'Cancelada';
+  // Free the room if it was reserved
+  const room = ROOMS.find(r => r.num === res.room);
+  if (room && room.status === 'reserved') room.status = 'available';
+  renderReservations(document.getElementById('res-search').value);
+  renderRooms('all');
+  document.querySelectorAll('.filter-btn').forEach((b,i) => { if(i===0) b.classList.add('active'); else b.classList.remove('active'); });
+  renderGuestRooms();
+}
+
+function filterReservations() {
+  renderReservations(document.getElementById('res-search').value);
+}
+
+/* ─── MODAL ─────────────────────────────────────────────── */
+function openNewRes() {
+  document.getElementById('modal-res').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('modal-res').classList.remove('open');
+}
+function saveReservation() {
+  const guest    = document.getElementById('new-guest').value.trim();
+  const room     = document.getElementById('new-room').value.trim();
+  const checkin  = document.getElementById('new-checkin').value;
+  const checkout = document.getElementById('new-checkout').value;
+  if (!guest || !room || !checkin || !checkout) {
+    alert('Por favor complete todos los campos.'); return;
+  }
+  const id = 'RES-' + String(RESERVATIONS.length + 1).padStart(3,'0');
+  RESERVATIONS.unshift({ id, guest, phone: '', room, checkin, checkout, status: 'Reservada', source: 'admin' });
+  renderReservations();
+  closeModal();
+  ['new-guest','new-room','new-checkin','new-checkout'].forEach(id => document.getElementById(id).value = '');
+}
+
+/* ─── NOTIFICATION SYSTEM ───────────────────────────────── */
+let NOTIFICATIONS = [];
+let unreadCount = 0;
+
+function addNotification(msg, icon = '🛎') {
+  const now = new Date();
+  const time = now.toLocaleTimeString('es-CO', { hour:'2-digit', minute:'2-digit' });
+  NOTIFICATIONS.unshift({ msg, icon, time, read: false });
+  unreadCount++;
+  updateNotifBadge();
+  renderNotifList();
+
+  // Show toast if admin is logged in
+  const app = document.getElementById('app');
+  if (app.classList.contains('visible')) {
+    showToast('🛎 ' + msg);
+  }
+}
+
+function updateNotifBadge() {
+  const badge = document.getElementById('notif-count');
+  if (unreadCount > 0) {
+    badge.textContent = unreadCount > 9 ? '9+' : unreadCount;
+    badge.classList.add('visible');
+  } else {
+    badge.classList.remove('visible');
+  }
+}
+
+function renderNotifList() {
+  const list = document.getElementById('notif-list');
+  if (!list) return;
+  if (NOTIFICATIONS.length === 0) {
+    list.innerHTML = '<div class="notif-empty">Sin notificaciones nuevas</div>';
+    return;
+  }
+  list.innerHTML = NOTIFICATIONS.map((n, i) => `
+    <div class="notif-item ${n.read ? '' : 'unread'}" onclick="markRead(${i})">
+      <div class="notif-icon-wrap">${n.icon}</div>
+      <div class="notif-body">
+        <p class="notif-msg">${n.msg}</p>
+        <p class="notif-time">${n.time}</p>
+      </div>
+    </div>`).join('');
+}
+
+function markRead(idx) {
+  if (!NOTIFICATIONS[idx].read) {
+    NOTIFICATIONS[idx].read = true;
+    unreadCount = Math.max(0, unreadCount - 1);
+    updateNotifBadge();
+    renderNotifList();
+  }
+}
+
+function clearAllNotifs() {
+  NOTIFICATIONS.forEach(n => n.read = true);
+  unreadCount = 0;
+  updateNotifBadge();
+  renderNotifList();
+}
+
+function toggleNotifDrawer() {
+  const drawer = document.getElementById('notif-drawer');
+  drawer.classList.toggle('open');
+}
+
+// Close drawer when clicking outside
+document.addEventListener('click', function(e) {
+  const drawer = document.getElementById('notif-drawer');
+  if (!drawer) return;
+  if (drawer.classList.contains('open') &&
+      !drawer.contains(e.target) &&
+      !e.target.closest('.notif-btn')) {
+    drawer.classList.remove('open');
+  }
+});
+
+function showToast(msg) {
+  const toast = document.getElementById('res-toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => toast.classList.remove('show'), 4500);
+}
+
+function goToReservas() {
+  document.getElementById('res-toast').classList.remove('show');
+  showSection('reservas', null, 'reservas');
+}
+
+
+function switchLoginTab(tab) {
+  const guestPanel = document.getElementById('guest-panel');
+  const adminPanel = document.getElementById('admin-panel');
+  const tabGuest   = document.getElementById('tab-guest');
+  const tabAdmin   = document.getElementById('tab-admin');
+  const subtitle   = document.getElementById('login-subtitle');
+
+  if (tab === 'guest') {
+    guestPanel.classList.add('visible');
+    adminPanel.classList.add('hidden-panel');
+    tabGuest.classList.add('active');
+    tabAdmin.classList.remove('active');
+    subtitle.textContent = 'Portal de Reservas';
+    renderGuestRooms();
+  } else {
+    guestPanel.classList.remove('visible');
+    adminPanel.classList.remove('hidden-panel');
+    tabAdmin.classList.add('active');
+    tabGuest.classList.remove('active');
+    subtitle.textContent = 'Portal Corporativo';
+  }
+}
+
+/* ─── GUEST BOOKING ─────────────────────────────────────── */
+let selectedGuestRoom = null;
+
+function renderGuestRooms() {
+  const grid = document.getElementById('guest-rooms-grid');
+  const available = ROOMS.filter(r => r.status === 'available');
+  grid.innerHTML = available.map(r => `
+    <div class="room-option" id="ro-${r.num}" onclick="selectGuestRoom('${r.num}')">
+      <span class="ro-num">Hab. ${r.num}</span>
+      <span class="ro-type">${r.type}</span>
+      <span class="ro-price">${r.price}/noche</span>
+    </div>
+  `).join('');
+  selectedGuestRoom = null;
+}
+
+function selectGuestRoom(num) {
+  document.querySelectorAll('.room-option').forEach(el => el.classList.remove('selected'));
+  const el = document.getElementById('ro-' + num);
+  if (el) el.classList.add('selected');
+  selectedGuestRoom = num;
+}
+
+function submitGuestBooking() {
+  const name     = document.getElementById('guest-name').value.trim();
+  const phone    = document.getElementById('guest-phone').value.trim();
+  const checkin  = document.getElementById('guest-checkin').value;
+  const checkout = document.getElementById('guest-checkout').value;
+  const errEl    = document.getElementById('guest-booking-error');
+  const succEl   = document.getElementById('guest-success');
+
+  errEl.style.display = 'none';
+  succEl.style.display = 'none';
+
+  if (!name || !phone || !selectedGuestRoom || !checkin || !checkout) {
+    errEl.textContent = '⚠ Por favor complete todos los campos y seleccione una habitación.';
+    errEl.style.display = 'block';
+    return;
+  }
+  if (checkin >= checkout) {
+    errEl.textContent = '⚠ La fecha de salida debe ser posterior a la de entrada.';
+    errEl.style.display = 'block';
+    return;
+  }
+
+  // Save reservation
+  const id = 'RES-' + String(RESERVATIONS.length + 1).padStart(3,'0');
+  RESERVATIONS.unshift({ id, guest: name, phone, room: selectedGuestRoom, checkin, checkout, status: 'Reservada', source: 'web' });
+
+  // Mark room as reserved
+  const roomObj = ROOMS.find(r => r.num === selectedGuestRoom);
+  if (roomObj) roomObj.status = 'reserved';
+
+  // Notify admin
+  addNotification(`Nueva reserva <strong>${id}</strong> — ${name} · Hab. ${selectedGuestRoom} · ${checkin} → ${checkout} · 📞 ${phone}`, '🛎');
+
+  // If admin app is open, refresh reservations list
+  const app = document.getElementById('app');
+  if (app.classList.contains('visible')) {
+    renderReservations();
+    renderRooms('all');
+    document.querySelectorAll('.filter-btn').forEach((b,i) => { if(i===0) b.classList.add('active'); else b.classList.remove('active'); });
+  }
+
+  // Show success
+  succEl.innerHTML = `
+    <div style="font-size:1.6rem;margin-bottom:.5rem">🎉</div>
+    <strong style="font-size:1rem">¡Reserva confirmada, ${name}!</strong><br>
+    <span style="font-size:.82rem;color:#2e7d32">Código: <strong>${id}</strong> · Habitación <strong>${selectedGuestRoom}</strong></span><br>
+    <span style="font-size:.82rem;color:#2e7d32">Del <strong>${checkin}</strong> al <strong>${checkout}</strong></span>
+    <div style="margin-top:.8rem;padding:.7rem;background:#e8f5e9;border-radius:8px;font-size:.78rem;color:#388e3c;line-height:1.6">
+      📞 Nos comunicaremos pronto al <strong>${phone}</strong> para confirmar tu reserva y brindarte información sobre nuestros servicios: restaurante gourmet, spa, piscina, transporte y mucho más.
+    </div>`;
+  succEl.style.display = 'block';
+
+  // Reset form
+  document.getElementById('guest-name').value = '';
+  document.getElementById('guest-phone').value = '';
+  document.getElementById('guest-checkin').value = '';
+  document.getElementById('guest-checkout').value = '';
+  selectedGuestRoom = null;
+  renderGuestRooms();
+}
+
+// Set min date to today for guest booking
+(function setMinDates() {
+  const today = new Date().toISOString().split('T')[0];
+  const ci = document.getElementById('guest-checkin');
+  const co = document.getElementById('guest-checkout');
+  if (ci) ci.min = today;
+  if (co) co.min = today;
+  if (ci) ci.addEventListener('change', () => { if (co) co.min = ci.value; });
+})();
+
+// Render rooms on first load (guest tab is default)
+renderGuestRooms();
+
+
+</script>
+</body>
+</html>
